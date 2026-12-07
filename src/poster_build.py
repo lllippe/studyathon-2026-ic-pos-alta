@@ -235,7 +235,7 @@ def g_esperado_observado(D, W=916):
     h_l = 80
     topo = 6
     c = []
-    for v in range(0, 61, 10):
+    for v in range(0, 61, 20 if W < 900 else 10):
         X = esc_x(v)
         c.append(f'<line x1="{X}" x2="{X}" y1="{topo}" y2="{topo + h_l * 3}" stroke="{GRADE}" stroke-width="2"/>')
         c.append(t(X, topo + h_l * 3 + 34, f"{v}%", 24, TINTA2, "middle"))
@@ -350,7 +350,7 @@ def g_mes(D, W=916):
         c.append(f'<circle cx="{ex(i)}" cy="{ey(m[2][0])}" r="6" fill="#fff" stroke="{NAVY}" stroke-width="3"/>')
     nomes = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"]
     for i, m in enumerate(meses):
-        c.append(t(ex(i), y1 + 30, nomes[int(m[0][5:7]) - 1], 21, TINTA2, "middle"))
+        c.append(t(ex(i), y1 + 30, nomes[int(m[0][5:7]) - 1], 18 if W < 900 else 21, TINTA2, "middle"))
     c.append(t(ex(1), y1 + 60, "2024", 21, TINTA2, "middle", 700))
     c.append(t(ex(7), y1 + 60, "2025", 21, TINTA2, "middle", 700))
     # rótulos diretos
@@ -627,7 +627,7 @@ def html_poster(D) -> str:
 <footer class="rodape">
   <div><b>Dados:</b> Nexus Cardiometabólico — Study a thon Dasa Brasil 2026, Precision Data, versão 2026.11, sob Termos de Uso de Dados v1.0. Oliveira JCB et al., Pharmacoepidemiol Drug Saf 2026;35(6):e70391, doi:10.1002/pds.70391. A partir de SIA/SIH-DATASUS. Só agregados; células &lt;10 suprimidas.
   <br><b>Bibliotecas:</b> Python 3 · DuckDB 1.5.6 · pandas · NumPy · SciPy · statsmodels 0.15.0 · lifelines 0.30.3 · scikit-learn 1.9.1 · LightGBM 4.7.0 · SHAP 0.51.0.</div>
-  <div style="text-align:right;flex:none"><b>Dashboard interativo entregue junto (index.html)</b><br>Pôster gerado por src/poster_build.py</div>
+  <div style="text-align:right;flex:none"><b>Dashboard interativo: lllippe.github.io/studyathon-2026-ic-pos-alta</b><br>Pôster gerado por src/poster_build.py</div>
 </footer>
 
 </div></body></html>
