@@ -144,11 +144,40 @@ footer .atr b{color:var(--navy)}
 footer .nv{border:0;background:var(--navy);color:#fff;border-radius:999px;padding:.42rem 1rem;font-weight:700;font-size:.82rem;white-space:nowrap}
 footer .nv:disabled{opacity:.3;cursor:default}
 footer .pos{font-size:.75rem;color:var(--ink2);white-space:nowrap}
-@media print{nav.etapas,footer .nv,.acoes,.vt{display:none}.aba{display:block!important;page-break-after:always}}
+/* telas estreitas (celular/tablet): estilos inline de colunas não podem prevalecer */
+@media (max-width:1100px){
+  .g2,.g3,.g4{grid-template-columns:1fr!important}
+  .tiles{grid-template-columns:1fr 1fr!important}
+  .plot{overflow-x:auto}
+}
+@media (max-width:700px){
+  :root,:root.apresentacao{font-size:14px}
+  .topo{flex-direction:column;gap:.5rem;padding:.6rem .9rem}
+  .topo h1{font-size:1.3rem}
+  .acoes{display:none}
+  nav.etapas{padding:.45rem .9rem}
+  main{padding:.8rem .7rem}
+  .msg{padding:.8rem .9rem}
+  .msg blockquote{font-size:1.05rem}
+  .tiles{grid-template-columns:1fr!important}
+  .tile.hero .val{font-size:2.4rem}
+  .def{grid-template-columns:1fr}
+  .selo{flex-wrap:wrap}
+  .selo .t{white-space:normal}
+  footer{flex-wrap:wrap;gap:.4rem .8rem;padding:.35rem .7rem}
+  footer .atr{flex-basis:100%;font-size:.6rem}
+  body{padding-bottom:7.5rem}
+}
+#avisoCel{display:none;align-items:center;gap:.7rem;background:var(--navy);color:#fff;padding:.55rem .9rem;font-size:.85rem}
+#avisoCel button{margin-left:auto;border:0;background:var(--coral);color:#fff;border-radius:999px;padding:.25rem .8rem;font-weight:700;font-size:.8rem}
+@media (max-width:900px){#avisoCel{display:flex}}
+#avisoCel.fechado{display:none!important}
+@media print{#avisoCel{display:none!important}nav.etapas,footer .nv,.acoes,.vt{display:none}.aba{display:block!important;page-break-after:always}}
 @media (forced-colors:active){.leg i.hatch{forced-color-adjust:none}}
 </style>
 </head>
 <body>
+<div id="avisoCel" role="note"><span><b>Melhor visualizado no computador.</b> No celular, use o modo paisagem.</span><button type="button" onclick="this.parentNode.classList.add('fechado')">Entendi</button></div>
 <header class="topo">
   <div>
     <p class="kicker">Study-a-thon RWE Brasil 2026 · Retrato/Dashboard · Insuficiência cardíaca (CID-10 I50)</p>
@@ -728,12 +757,13 @@ function r1() {
   // gráfico esperado × observado
   const card = $('#c-espobs'), plot = $('.plot', card), F = FS(), W = Math.max(320, plot.clientWidth);
   $('#leg-espobs').innerHTML = `<span><i style="background:var(--s1)"></i>observado: etapa de cuidado</span><span><i style="background:var(--s2)"></i>observado: terapia (gargalo)</span><span><i class="hatch" style="background:repeating-linear-gradient(45deg,#f2f4f7 0 3px,#8a93a1 3px 5px)"></i>esperado (literatura)</span>`;
+  const estreito = W < 520;
   const rows = [
-    { lab: 'Fizeram ecocardiograma', sub: 'qualquer janela', tipo: 'obs', c: ec.eco, cor: C.s1 },
-    { lab: 'Têm perfil para a terapia', sub: 'FEVE reduzida — literatura', tipo: 'lit', lo: fl, hi: fh },
-    { lab: 'Receberam a terapia em 3 meses', sub: 'faixa robusto → coorte', tipo: 'faixa', a: rb.any, b: tot.any, cor: C.s2 }
+    { lab: estreito ? 'Ecocardiograma' : 'Fizeram ecocardiograma', sub: 'qualquer janela', tipo: 'obs', c: ec.eco, cor: C.s1 },
+    { lab: estreito ? 'Perfil p/ terapia' : 'Têm perfil para a terapia', sub: estreito ? 'literatura' : 'FEVE reduzida — literatura', tipo: 'lit', lo: fl, hi: fh },
+    { lab: estreito ? 'Terapia em 3 m' : 'Receberam a terapia em 3 meses', sub: estreito ? 'robusto → coorte' : 'faixa robusto → coorte', tipo: 'faixa', a: rb.any, b: tot.any, cor: C.s2 }
   ];
-  const labW = Math.min(W * .36, F * 14), pw = W - labW - F * 2.2, rowH = F * 3.6, top = 6, H = top + rows.length * rowH + F * 1.8;
+  const labW = estreito ? W * .36 : Math.min(W * .36, F * 14), pw = W - labW - F * 2.2, rowH = F * 3.6, top = 6, H = top + rows.length * rowH + F * 1.8;
   const x = v => labW + v / 100 * pw;
   let s = `<svg width="${W}" height="${H}" role="img" aria-label="Esperado versus observado">${DEFS}`;
   for (const t of [0, 25, 50, 75, 100]) s += `<line class="gl" x1="${x(t)}" x2="${x(t)}" y1="${top}" y2="${top + rows.length * rowH}"/><text class="ax" x="${x(t)}" y="${top + rows.length * rowH + F * 1.2}" text-anchor="middle">${t}%</text>`;
@@ -753,7 +783,7 @@ function r1() {
   });
   // anotação da lacuna
   const y3 = top + 2 * rowH + rowH / 2, y2 = top + 1 * rowH + rowH / 2;
-  s += `<line x1="${x(fl)}" x2="${x(fl)}" y1="${y2 + 12}" y2="${y3 - 12}" stroke="${C.navy}" stroke-width="1"/><text class="sm" x="${x(fl) + 6}" y="${(y2 + y3) / 2 + 4}" font-weight="700" style="fill:#0A1240">lacuna: ${df(fl, 0)}–${df(Math.round(fh), 0)}% esperado × ${pf(tot.any.p)} observado</text>`;
+  s += `<line x1="${x(fl)}" x2="${x(fl)}" y1="${y2 + 12}" y2="${y3 - 12}" stroke="${C.navy}" stroke-width="1"/><text class="sm" x="${x(fl) + 6}" y="${(y2 + y3) / 2 + 4}" font-weight="700" style="fill:#0A1240">${estreito ? 'lacuna' : `lacuna: ${df(fl, 0)}–${df(Math.round(fh), 0)}% esperado × ${pf(tot.any.p)} observado`}</text>`;
   plot.innerHTML = s + '</svg>';
   tabela(card, ['Linha', 'Valor', 'IC 95% / faixa', 'Fonte'], [
     ['Fizeram ecocardiograma (qualquer janela)', pf(ec.eco.p), icx(ec.eco), 'Nexus, 002 pedido 14 (n = ' + nf(ec.n_base) + ')'],
