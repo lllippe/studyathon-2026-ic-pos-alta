@@ -144,6 +144,7 @@ footer .atr b{color:var(--navy)}
 footer .nv{border:0;background:var(--navy);color:#fff;border-radius:999px;padding:.42rem 1rem;font-weight:700;font-size:.82rem;white-space:nowrap}
 footer .nv:disabled{opacity:.3;cursor:default}
 footer .pos{font-size:.75rem;color:var(--ink2);white-space:nowrap}
+footer .atr-cel{display:none}
 /* telas estreitas (celular/tablet): estilos inline de colunas não podem prevalecer */
 @media (max-width:1100px){
   .g2,.g3,.g4{grid-template-columns:1fr!important}
@@ -164,9 +165,12 @@ footer .pos{font-size:.75rem;color:var(--ink2);white-space:nowrap}
   .def{grid-template-columns:1fr}
   .selo{flex-wrap:wrap}
   .selo .t{white-space:normal}
-  footer{flex-wrap:wrap;gap:.4rem .8rem;padding:.35rem .7rem}
-  footer .atr{flex-basis:100%;font-size:.6rem}
-  body{padding-bottom:7.5rem}
+  footer{flex-wrap:wrap;gap:.25rem .5rem;padding:.3rem .6rem;justify-content:space-between}
+  footer .atr{display:none}
+  footer .atr-cel{display:block;order:-1;flex-basis:100%;font-size:.58rem;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  footer .nv{padding:.3rem .8rem;font-size:.78rem}
+  footer .pos{font-size:.7rem}
+  body{padding-bottom:4.2rem}
 }
 #avisoCel{display:none;align-items:center;gap:.7rem;background:var(--navy);color:#fff;padding:.55rem .9rem;font-size:.85rem}
 #avisoCel button{margin-left:auto;border:0;background:var(--coral);color:#fff;border-radius:999px;padding:.25rem .8rem;font-weight:700;font-size:.8rem}
@@ -182,7 +186,7 @@ footer .pos{font-size:.75rem;color:var(--ink2);white-space:nowrap}
   <div>
     <p class="kicker">Study-a-thon RWE Brasil 2026 · Retrato/Dashboard · Insuficiência cardíaca (CID-10 I50)</p>
     <h1>Da alta à farmácia — insuficiência cardíaca no SUS</h1>
-    <p class="sub"><b>Pergunta:</b> após a alta por insuficiência cardíaca no SUS, quantos pacientes percorrem a cascata de cuidado até receber a terapia do <span class="g" data-g="PCDT">PCDT</span> de 2024 — e onde ela se rompe?</p>
+    <p class="sub"><b>Pergunta (PICOT):</b> em adultos com a 1ª internação por insuficiência cardíaca no SUS, sem uso prévio da terapia <span class="pill">P</span>, que proporção percorre as etapas pós-alta (cardiologista, ecocardiograma, BNP) <span class="pill">I</span> até receber dapagliflozina ou sacubitril-valsartana do <span class="g" data-g="PCDT">PCDT</span> de 2024 <span class="pill">O</span> em até 3 e 6 meses <span class="pill">T</span>, e como isso varia por UF, região, sexo e idade <span class="pill">C</span>?</p>
     <p class="time">Time 01 · Brisotti Pellizzari · Alyne D. B. Pellizzari (médica pediatra) e Felipe R. Pellizzari (Eng. da Computação)</p>
   </div>
   <div class="acoes">
@@ -532,6 +536,7 @@ footer .pos{font-size:.75rem;color:var(--ink2);white-space:nowrap}
 <footer>
   <button class="nv" id="prev" aria-label="Etapa anterior">← anterior</button>
   <div class="atr" id="atr"></div>
+  <div class="atr-cel">Dados: Nexus Cardiometabólico (Precision Data, v2026.11), Termos v1.0 · fonte completa na aba 10</div>
   <span class="pos" id="pos"></span>
   <button class="nv" id="next" aria-label="Próxima etapa">próxima →</button>
 </footer>
