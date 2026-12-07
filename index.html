@@ -1007,15 +1007,15 @@ function rPos() {
   const cur = k => P.curto.find(r => r.desfecho === k);
   const land = (an, g) => P.landmark.find(r => r.analise === an && r.grupo === g);
   const c0 = land('toda', 'c_nao_recebeu');
-  $('#msg6').innerHTML = `Entre os que não receberam a terapia, <b>${df(Math.round(c0.reint_qualquer.p), 0)}% voltaram ao hospital</b> e <b>${df(Math.round(c0.obito_hosp.p), 0)}% morreram internados</b> em 12 meses (coorte original). É um grupo de alto risco que o sistema não acompanha.`;
   const n0 = cur('reinternação qualquer causa 90 d').n_coorte;
+  $('#msg6').innerHTML = `<b>Coorte 2022–24 (n = ${nf(n0)})</b>, usada por ter 12 meses de seguimento: <b>${pf(cur('reinternação qualquer causa 90 d').p)} reinternam em 90 dias</b>. Sem terapia, nos 12 meses seguintes: <b>${df(Math.round(c0.reint_qualquer.p), 0)}% reinternam</b> e <b>${df(Math.round(c0.obito_hosp.p), 0)}% morrem no hospital</b>. É um grupo de alto risco que o sistema não acompanha.`;
   const T = (k30, k90, lab, extra) => { const a = cur(k30), b = cur(k90);
     return `<div class="tile"><p class="lab">${lab}</p><p class="val"><span style="font-size:.5em;font-weight:600">cerca de</span> ${umEm(b.p)} <span style="font-size:.5em;font-weight:600">(${pf(b.p)})</span></p><p class="det"><b>${pf(b.p)}</b> (IC 95% ${icx(b)}) em 90 dias: ${nf(b.n)} de ${nf(n0)}. Em 30 dias: cerca de ${umEm(a.p)} (${pf(a.p)}).${extra || ''}</p></div>`; };
   $('#tiles6').innerHTML =
     T('reinternação qualquer causa 30 d', 'reinternação qualquer causa 90 d', 'Voltam ao hospital (qualquer causa) em 90 dias') +
     T('reinternação por IC 30 d', 'reinternação por IC 90 d', 'Voltam ao hospital por IC em 90 dias') +
     T('óbito hospitalar 30 d', 'óbito hospitalar 90 d', 'Morrem internados em 90 dias', ' Óbito fora do hospital não é visto.') +
-    `<div class="tile"><p class="lab">Coorte original (toda)</p><p class="val">${nf(n0)}</p><p class="det">altas por IC, 07/2022–09/2024, incluindo quem já usava a terapia. Reinternação contada desde o dia seguinte à alta (transferências encadeadas).</p></div>`;
+    `<div class="tile"><p class="lab">Coorte 2022–24 (toda)</p><p class="val">${nf(n0)}</p><p class="det">altas por IC, 07/2022–09/2024, incluindo quem já usava a terapia. Reinternação contada desde o dia seguinte à alta (transferências encadeadas).</p></div>`;
   filtros($('#f6'), [seg('Base da comparação', [['toda', 'Coorte toda'], ['robusto', 'Só quem cumpria o critério Nexus antes do índice']], b6, v => S.p.base = v)]);
   const gs = ['c_nao_recebeu', 'b_iniciou', 'a_previo'], L = gs.map(g => land(b6, g));
   $('#t-land').textContent = `12 meses depois do marco de 3 meses — ${b6 === 'robusto' ? 'só quem cumpria o critério Nexus antes do índice' : 'coorte toda'}`;

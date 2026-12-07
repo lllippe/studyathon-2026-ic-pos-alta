@@ -503,7 +503,7 @@ def html_poster(D) -> str:
         frame(5, "Terapia do PCDT", f"{br(qq[0])}%", "pelo CEAF em ≤3 meses", cls="gar", barra=qq[0],
               extra=f'<div class="selo">{br(100 - qq[0])}% sem registro de justificativa</div>'),
         frame(6, "E depois", f"{br(D['reint90'][0])}%",
-              f"reinternam em 90 dias*; sem terapia, em 12 m*: {br(D['c_reint'][0], 0)}% reinternam, {br(D['c_obito'][0], 0)}% óbito hospitalar", cls="dep"),
+              f"<b>coorte 2022–24*</b>: reinternam em 90 dias. Sem terapia, nos 12 meses seguintes: {br(D['c_reint'][0], 0)}% reinternam e {br(D['c_obito'][0], 0)}% morrem no hospital", cls="dep"),
     ])
 
     return f"""<!DOCTYPE html>
@@ -527,7 +527,7 @@ def html_poster(D) -> str:
 <section class="card" data-sec="5 Retrato da afecção">
   <h2><span class="n c">5</span>Retrato da afecção: a jornada agregada após a alta</h2>
   <div class="story">{story}</div>
-  <div class="fonte">Jornada agregada, não individual. *Coorte 2022–24 (n = {n_br(D['n_orig'])}).</div>
+  <div class="fonte">Jornada agregada, não individual. *Coorte 2022–24 (n = {n_br(D['n_orig'])}), usada por ter 12 meses de seguimento.</div>
 </section>
 
 <section class="g3">
