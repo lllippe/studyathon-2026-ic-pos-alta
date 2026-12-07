@@ -527,7 +527,7 @@ def html_poster(D) -> str:
 <section class="card" data-sec="5 Retrato da afecção">
   <h2><span class="n c">5</span>Retrato da afecção: a jornada agregada após a alta</h2>
   <div class="story">{story}</div>
-  <div class="fonte">Jornada agregada, não individual. *Coorte 2022–24 (n = {n_br(D['n_orig'])}), usada por ter 12 meses de seguimento.</div>
+  <div class="fonte">Jornada agregada, não individual. *Coorte 2022–24 (n = {n_br(D['n_orig'])}), com 12 m de seguimento.</div>
 </section>
 
 <section class="g3">
@@ -545,7 +545,7 @@ def html_poster(D) -> str:
       <div class="picot">
         <div class="l">P</div><div>Adultos na 1ª internação por IC (I50), sem uso prévio; altas 10/2024–09/2025</div>
         <div class="l">I</div><div>Etapas pós-alta: cardiologista, eco, BNP</div>
-        <div class="l">C</div><div>UF, região, sexo, idade</div>
+        <div class="l">C</div><div>Sem grupo controle: UF, região, sexo, idade</div>
         <div class="l">O</div><div>1ª APAC de dapagliflozina ou sacubitril-valsartana</div>
         <div class="l">T</div><div>3 e 6 meses</div>
       </div>
@@ -553,13 +553,12 @@ def html_poster(D) -> str:
     <div class="card" data-sec="3 Dados e métodos">
       <h2><span class="n">3</span>Dados e métodos</h2>
       <ul>
-        <li>Coorte retrospectiva; Nexus Cardiometabólico (linkage SIA–SIH, 2022–25)</li>
+        <li><b>Estudo descritivo</b>, coorte retrospectiva; Nexus Cardiometabólico (linkage SIA–SIH, 2022–25)</li>
         <li>1ª internação por I50; washout 6 m; transferências fundidas</li>
         <li>SIGTAP: <span class="code">0604820011</span> (com I50), <span class="code">0604830017/25/33</span>, BNP <span class="code">0202010791</span></li>
-        <li>IC 95% de Wilson; landmark 3 m; Kaplan-Meier e Cox ajustado</li>
+        <li>IC 95% de Wilson; landmark 3 m; Kaplan-Meier e Cox ajustado (exploratório)</li>
         <li>Viés de seleção testado (subgrupo incluído antes da internação)</li>
         <li>Modelo de reinternação ou óbito: logística e LightGBM, validação temporal 2022–23 → 2024</li>
-        <li>Células &lt;10 suprimidas</li>
       </ul>
     </div>
     <div class="card grow glos" data-sec="Glossário">
