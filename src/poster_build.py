@@ -228,9 +228,9 @@ def g_esperado_observado(D, W=916):
     x0, x1 = 330, W - 40
     esc_x = lambda v: x0 + (x1 - x0) * v / 60
     linhas = [
-        ("Esperado", "perfil p/ a terapia (literatura)", None),
-        ("Observado", "coorte (n = " + n_br(D["n_base"]) + ")", D["qq"]),
-        ("Observado", "subgrupo robusto (n = " + n_br(D["rob_n"]) + ")", D["rob_qq"]),
+        ("Literatura", "perfil p/ a terapia (referência)", None),
+        ("Registrado", "coorte (n = " + n_br(D["n_base"]) + ")", D["qq"]),
+        ("Registrado", "sensibilidade (n = " + n_br(D["rob_n"]) + ")", D["rob_qq"]),
     ]
     h_l = 80
     topo = 6
@@ -256,7 +256,7 @@ def g_esperado_observado(D, W=916):
     defs = (f'<defs><pattern id="hach" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">'
             f'<rect width="14" height="14" fill="#dfe3f0"/><line x1="0" y1="0" x2="0" y2="14" stroke="{NAVY}" stroke-width="3" opacity=".35"/></pattern></defs>')
     H = topo + h_l * 3 + 76
-    return svg(W, H, defs + "".join(c), "Esperado pela literatura versus observado na coorte")
+    return svg(W, H, defs + "".join(c), "Referência da literatura versus acesso registrado na coorte")
 
 
 def g_cascata(D, W=916):
@@ -396,8 +396,8 @@ def g_forest(D, W=916):
     cox, c16 = D["cox"], D["cox16"]
     linhas = [
         ("Composto*, coorte toda", cox["principal (janela 3m)"][:3]),
-        ("Composto*, subgrupo robusto", cox["sensibilidade: só critério Nexus cumprido antes do índice (3m)"][:3]),
-        ("Reinternação qualquer causa, robusto", c16[("subgrupo robusto", "reinternação qualquer causa")]),
+        ("Composto*, sensibilidade", cox["sensibilidade: só critério Nexus cumprido antes do índice (3m)"][:3]),
+        ("Reinternação qualquer causa, sensib.", c16[("subgrupo robusto", "reinternação qualquer causa")]),
     ]
     x0, x1 = 430, W - 30
     lo_, hi_ = 0.4, 1.5
@@ -460,7 +460,12 @@ b, strong {{ color: {NAVY} }}
 .q.gar {{ background: #fff1eb; outline: 1.8mm solid {CORAL} }}
 .q.gar .big, .q.gar .tt {{ color: {CORAL} }}
 .q.gar .tt i {{ background: {CORAL} }}
+.q.dep {{ background: #fff; outline: 1.2mm dashed {TINTA2}; outline-offset: -1.2mm }}
 .q.dep .big {{ color: {NAVY} }}
+.q.gar::after {{ display: none }}
+.hl {{ padding-left: 8mm; margin: 0 0 2mm }}
+.hl li {{ margin-bottom: 2.5mm }}
+.hl li::marker {{ color: {CORAL} }}
 .selo {{ display: inline-block; background: {CORAL}; color: #fff; font-weight: 800; font-size: 26pt; border-radius: 99px; padding: .8mm 4.5mm; margin-top: 2.5mm }}
 .barrinha {{ height: 4.5mm; background: #dbe6f3; border-radius: 2mm; margin-top: 2mm; overflow: hidden }}
 .barrinha i {{ display: block; height: 100%; background: {AZUL}; border-radius: 0 2mm 2mm 0 }}
@@ -501,9 +506,9 @@ def html_poster(D) -> str:
         frame(3, "Avaliação", f"{br(D['eco'][0])}%", "com ecocardiograma", barra=D["eco"][0]),
         frame(4, "BNP", f"{br(D['bnp'][0])}%", "com BNP registrado", barra=D["bnp"][0]),
         frame(5, "Terapia do PCDT", f"{br(qq[0])}%", "pelo CEAF em ≤3 meses", cls="gar", barra=qq[0],
-              extra=f'<div class="selo">{br(100 - qq[0])}% sem registro de justificativa</div>'),
-        frame(6, "E depois", f"{br(D['reint90'][0])}%",
-              f"<b>coorte 2022–24*</b>: reinternam em 90 dias. Sem terapia, nos 12 meses seguintes: {br(D['c_reint'][0], 0)}% reinternam e {br(D['c_obito'][0], 0)}% morrem no hospital", cls="dep"),
+              extra=f'<div class="selo">{br(100 - qq[0])}% sem dispensação registrada</div>'),
+        frame(6, "E depois · outra coorte", f"{br(D['reint90'][0])}%",
+              f"<b>2022–24*</b>: reinternam em 90 dias; sem terapia, em 12 m: {br(D['c_reint'][0], 0)}% reinternam, {br(D['c_obito'][0], 0)}% óbito hospitalar", cls="dep"),
     ])
 
     return f"""<!DOCTYPE html>
@@ -521,13 +526,13 @@ def html_poster(D) -> str:
 
 <section class="card principal" data-sec="Mensagem principal">
   <h2><span class="excl">!</span>Mensagem principal</h2>
-  <p>“A literatura indica que cerca de <em>1 em cada 3</em> pacientes com IC (32–59%) tem o perfil para a terapia do PCDT; na nossa coorte, só cerca de <em>1 em cada {um_em}</em> ({br(qq[0])}%) a recebeu pelo SUS em até 3 meses após a alta, e não existe nenhum registro no sistema que justifique a ausência para os demais.”</p>
+  <p>“A literatura indica que cerca de <em>1 em cada 3</em> pacientes com IC (32–59%) tem o perfil para a terapia do PCDT; na nossa coorte, só cerca de <em>1 em cada {um_em}</em> ({br(qq[0])}%) teve dispensação registrada pelo CEAF em até 3 meses após a alta. Não há registro do motivo para os demais; a magnitude depende da elegibilidade individual, ausente na base.”</p>
 </section>
 
 <section class="card" data-sec="5 Retrato da afecção">
   <h2><span class="n c">5</span>Retrato da afecção: a jornada agregada após a alta</h2>
   <div class="story">{story}</div>
-  <div class="fonte">Jornada agregada, não individual. *Coorte 2022–24 (n = {n_br(D['n_orig'])}), com 12 m de seguimento.</div>
+  <div class="fonte">Jornada agregada (não individual). Etapas 3–5: % das {n_br(D['n_base'])} altas. *Coorte 2022–24 (n = {n_br(D['n_orig'])}), com 12 m de seguimento.</div>
 </section>
 
 <section class="g3">
@@ -557,28 +562,28 @@ def html_poster(D) -> str:
         <li>1ª internação por I50; washout 6 m; transferências fundidas</li>
         <li>SIGTAP: <span class="code">0604820011</span> (com I50), <span class="code">0604830017/25/33</span>, BNP <span class="code">0202010791</span></li>
         <li>IC 95% de Wilson; landmark 3 m; Kaplan-Meier e Cox ajustado (exploratório)</li>
-        <li>Viés de seleção testado (subgrupo incluído antes da internação)</li>
-        <li>Modelo de reinternação ou óbito: logística e LightGBM, validação temporal 2022–23 → 2024</li>
+        <li>Sensibilidade ao viés de seleção (incluídos antes da internação)</li>
+        <li>Modelo preditivo (logística, LightGBM), validação temporal 2022–23 → 2024</li>
       </ul>
     </div>
     <div class="card grow glos" data-sec="Glossário">
       <h3 style="margin-top:0">Glossário</h3>
-      <b>IC</b> insuficiência cardíaca · <b>IC 95%</b> intervalo de confiança · <b>PCDT</b> protocolo clínico · <b>CEAF</b> farmácia especializada · <b>APAC</b> registro da dispensação · <b>LME</b> laudo do medicamento · <b>SIA/SIH</b> sistemas ambulatorial e hospitalar · <b>SIGTAP</b> tabela do SUS · <b>CNS</b> cartão do SUS · <b>FEVE</b> fração de ejeção · <b>BNP/NT-proBNP</b> peptídeos natriuréticos · <b>NYHA</b> classe funcional · <b>HR</b> hazard ratio · <b>AUC</b> área sob a curva · <b>UF</b> estado
+      <b>IC</b> insuficiência cardíaca · <b>IC 95%</b> intervalo de confiança · <b>PCDT</b> protocolo clínico · <b>CEAF</b> farmácia especializada · <b>APAC</b> registro da dispensação · <b>LME</b> laudo do medicamento · <b>SIA/SIH</b> sistemas ambulatorial e hospitalar · <b>SIGTAP</b> tabela SUS · <b>FEVE</b> fração de ejeção · <b>BNP/NT-proBNP</b> peptídeos natriuréticos · <b>NYHA</b> classe funcional · <b>HR</b> hazard ratio · <b>AUC</b> área sob a curva
     </div>
   </div>
 
   <div class="col">
     <div class="card grow" data-sec="4 Resultados">
       <h2><span class="n">4</span>Resultados</h2>
-      <h3 style="margin-top:0">A · Esperado × observado</h3>
+      <h3 style="margin-top:0">A · Literatura × acesso registrado</h3>
       {g_esperado_observado(D, W)}
-      <div class="fonte">Esperado: refs. 5–6.</div>
-      <h3>B · Desigualdade entre UFs (3 meses)</h3>
+      <div class="fonte">Refs. 5–6.</div>
+      <h3>B · Acesso registrado por UF (3 meses)</h3>
       {g_uf(D, W)}
-      <div class="fonte">Suprimidas (&lt;10): {", ".join(D["uf_supr"])}.</div>
+      <div class="fonte">Suprimidas (&lt;10): {", ".join(D["uf_supr"])}. Diferenças podem refletir acesso, população e registros.</div>
       <h3>C · Implantação, por mês da alta</h3>
       {g_mes(D, W)}
-      <h3>D · Quem recebe menos</h3>
+      <h3>D · Acesso registrado por grupo</h3>
       {g_desig(D, W)}
     </div>
   </div>
@@ -587,25 +592,22 @@ def html_poster(D) -> str:
     <div class="card" data-sec="6 Discussão e limitações">
       <h2><span class="n">6</span>Discussão e limitações</h2>
       <ul>
-        <li><b>Associação ≠ efeito:</b> corrigido o viés de seleção, o HR perde significância; menos reinternação geral, mas não por IC: confundimento por indicação</li>
+        <li><b>Associação ≠ efeito:</b> na análise de sensibilidade, o HR atenua de 0,70 para 0,91; menos reinternação geral, mas não por IC: confundimento por indicação</li>
       </ul>
       {g_forest(D, W)}
       <ul>
-        <li><b>Custo:</b> não se paga com internações; o valor está na sobrevida</li>
-        <li><b>Modelo:</b> AUC {auc}; sem FEVE e BNP, nem priorizar dá</li>
+       <li><b>Modelo:</b> AUC {auc}; sem FEVE e BNP, nem priorizar dá</li>
         <li><b>Limitações:</b> Nexus não representativa; dispensação ≠ prescrição; sem FEVE e NYHA; Farmácia Popular fora; só óbito hospitalar; fim de 2025 incompleto</li>
       </ul>
     </div>
     <div class="card" data-sec="7 Conclusão e implicações">
       <h2><span class="n">7</span>Conclusão e implicações</h2>
-      <p>Lacuna de implementação, não de incorporação.</p>
-      <div class="ind"><span class="nome">Indicador:</span> % de altas por IC com APAC da terapia em ≤90 dias (SIH + SIA via CNS; mensal, por UF)</div>
-      <ol class="acoes">
-        <li>LME, eco e BNP já na internação</li>
-        <li>Retorno em 7–14 dias (HELEN-II)</li>
-        <li>Registrar o motivo de não iniciar</li>
-      </ol>
-      <div class="aviso">Nosso estudo não mede o efeito dessas ações.</div>
+      <ul class="hl">
+        <li>Ruptura na alta: <b>{br(D['eco'][0])}%</b> com eco, <b>{br(D['bnp'][0])}%</b> com BNP, <b>{br(qq[0])}%</b> com a terapia</li>
+        <li>Mesmo PCDT, 0% a 26,5% por UF: <b>lacuna de implementação</b></li>
+       <li><b>Proposta:</b> indicador mensal por UF de terapia em ≤90 dias; LME, eco e BNP na internação; retorno em 7–14 dias</li>
+      </ul>
+      <div class="aviso">Não medimos o efeito dessas ações.</div>
       <p><b>Próximo:</b> validar com FEVE e dados identificados; estudar o Ceará.</p>
     </div>
     <div class="card grow" data-sec="8 Referências">

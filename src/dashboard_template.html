@@ -202,13 +202,13 @@ footer .atr-cel{display:none}
 <section class="aba" id="aba1" role="tabpanel">
   <div class="msg">
     <p class="rot">Mensagem principal</p>
-    <blockquote>A literatura indica que <b>cerca de 1 em cada 3</b> pacientes com <span class="g" data-g="IC">IC</span> (32–59%) tem o perfil para a terapia do <span class="g" data-g="PCDT">PCDT</span>; na nossa coorte, <b>só cerca de 1 em cada 13 (7,8%)</b> a recebeu pelo SUS em até 3 meses após a alta, e <b>não existe nenhum registro no sistema que justifique a ausência</b> para os demais.</blockquote>
+    <blockquote>A literatura indica que <b>cerca de 1 em cada 3</b> pacientes com <span class="g" data-g="IC">IC</span> (32–59%) tem o perfil para a terapia do <span class="g" data-g="PCDT">PCDT</span>; na nossa coorte, <b>só cerca de 1 em cada 13 (7,8%)</b> teve dispensação registrada pelo CEAF em até 3 meses após a alta. <b>O sistema não registra o motivo para os demais</b>, e a magnitude da lacuna depende da elegibilidade individual, que a base não traz.</blockquote>
   </div>
   <div class="tiles" id="tiles1"></div>
   <div class="g2" style="grid-template-columns:1.5fr 1fr">
     <div class="card" id="c-espobs">
-      <div class="ch"><h3>Esperado × observado</h3><button class="vt">ver tabela</button></div>
-      <p class="cs">% dos pacientes após a alta por IC. Barras sólidas: observado na coorte Nexus (era PCDT, altas 10/2024–09/2025). Faixa hachurada: o que a literatura indica.</p>
+      <div class="ch"><h3>Referência da literatura × acesso registrado na coorte</h3><button class="vt">ver tabela</button></div>
+      <p class="cs">% dos pacientes após a alta por IC. Barras sólidas: registrado na coorte Nexus (era PCDT, altas 10/2024–09/2025). Faixa hachurada: o que a literatura indica.</p>
       <div class="leg" id="leg-espobs"></div>
       <div class="plot"></div><div class="tab" hidden></div>
       <p class="nota">A comparação é sempre agregada. Não sabemos o resultado do eco de cada paciente; por isso nunca afirmamos que um paciente específico "deveria" receber a terapia.</p>
@@ -270,7 +270,7 @@ footer .atr-cel{display:none}
 
 <!-- 3 ONDE -->
 <section class="aba" id="aba3" role="tabpanel">
-  <div class="cab-aba"><div><h2>Onde: diferenças entre estados</h2><p class="lead">A mesma etapa varia muito entre UFs da coorte. Cinza hachurado = valor suprimido (&lt;10 pessoas) ou UF com menos de 30 pacientes na base (estimativa instável). A Nexus não representa cada UF: leia como retrato da coorte, não como cobertura estadual.</p></div></div>
+  <div class="cab-aba"><div><h2>Onde: diferenças entre estados</h2><p class="lead">A mesma etapa varia muito entre UFs da coorte. Cinza hachurado = valor suprimido (&lt;10 pessoas) ou UF com menos de 30 pacientes na base (estimativa instável). A Nexus não representa cada UF: leia como retrato da coorte, não como cobertura estadual. As diferenças podem refletir acesso, composição da população e cobertura dos registros.</p></div></div>
   <div class="filtros" id="f3"></div>
   <div class="g3" style="grid-template-columns:1.05fr 1fr .85fr">
     <div class="card" id="c-mapa">
@@ -314,7 +314,7 @@ footer .atr-cel{display:none}
 
 <!-- 5 QUEM -->
 <section class="aba" id="aba5" role="tabpanel">
-  <div class="cab-aba"><div><h2>Quem: desigualdades entre grupos</h2><p class="lead">% com dispensação em até 3 meses após a alta, com IC 95%. A linha vertical marca o total do recorte. Diferenças entre grupos são <b>descritivas</b>: podem refletir elegibilidade (FEVE, idade ≤75 para o sacubitril) e não só acesso.</p></div></div>
+  <div class="cab-aba"><div><h2>Quem: diferenças de acesso registrado</h2><p class="lead">% com dispensação em até 3 meses após a alta, com IC 95%. A linha vertical marca o total do recorte. Diferenças entre grupos são <b>descritivas</b>: podem refletir elegibilidade (FEVE, idade ≤75 para o sacubitril) e não só acesso.</p></div></div>
   <div class="filtros" id="f5"></div>
   <div class="g4" id="quem"></div>
   <p class="aviso azul mt" id="aviso-quem"></p>
@@ -367,11 +367,11 @@ footer .atr-cel{display:none}
   <div class="cab-aba"><div><h2>Robustez e métodos: o quanto confiar</h2><p class="lead">Testamos se os números resistem ao principal viés da base. <b>Associação, não causalidade.</b></p></div></div>
   <div class="g3" style="grid-template-columns:1.15fr 1fr 1fr">
     <div class="card" id="c-rob">
-      <div class="ch"><h3>Viés de seleção: a lacuna fica maior, não menor</h3><button class="vt">ver tabela</button></div>
+      <div class="ch"><h3>Análise de sensibilidade ao viés de seleção: a lacuna fica maior</h3><button class="vt">ver tabela</button></div>
       <p class="cs">Coorte PCDT, dispensação em 3 meses de qualquer um dos dois fármacos.</p>
       <div class="leg"><span><i style="background:var(--s1)"></i>robusto: já cumpria o critério de entrada da Nexus antes da internação</span><span><i style="background:var(--s3)"></i>restante: só entrou na base depois</span><span><i style="background:#8a93a1"></i>total</span></div>
       <div class="plot"></div><div class="tab" hidden></div>
-      <div class="txt"><p><b>Em linguagem simples:</b> a Nexus só inclui quem tem 2 ou mais registros cardiometabólicos separados por ≥ 3 meses. Para quem não tinha histórico, <b>a própria APAC do remédio pode garantir a entrada</b> — o paciente não tratado só entra se voltar ao sistema. Isso infla a dispensação. No subgrupo imune a esse efeito, ela cai para <b id="rob-val"></b>. Por isso apresentamos uma <b>faixa</b>.</p></div>
+      <div class="txt"><p><b>Em linguagem simples:</b> a Nexus só inclui quem tem 2 ou mais registros cardiometabólicos separados por ≥ 3 meses. Para quem não tinha histórico, <b>a própria APAC do remédio pode garantir a entrada</b> — o paciente não tratado só entra se voltar ao sistema. Isso infla a dispensação. Na análise de sensibilidade restrita a quem já estava na base antes da internação, ela cai para <b id="rob-val"></b>. Por isso apresentamos <b>dois indicadores separados</b>: são populações diferentes.</p></div>
     </div>
     <div class="card" id="c-hr">
       <div class="ch"><h3>Receber a terapia reduz reinternação/óbito?</h3><button class="vt">ver tabela</button></div>
@@ -454,7 +454,7 @@ footer .atr-cel{display:none}
     <div style="display:flex;flex-direction:column;gap:.9rem">
       <div class="card" id="c-ind-uf">
         <div class="ch"><h3>O indicador no protótipo (coorte Nexus)</h3><button class="vt">ver tabela</button></div>
-        <p class="cs">Qualquer um dos dois fármacos em 3 meses, coorte PCDT. Referência = melhor UF observada.</p>
+        <p class="cs">Qualquer um dos dois fármacos em 3 meses, coorte PCDT. Referência = UF com maior proporção de dispensação registrada.</p>
         <div class="plot"></div><div class="tab" hidden></div>
       </div>
       <p class="aviso"><b>Nosso estudo não mede o efeito dessas ações.</b> São propostas nossas, com o respaldo da literatura indicado; a magnitude do benefício no SUS é incerta (ensaios vêm sobretudo de países de alta renda e de centros únicos no Brasil). Qualquer implantação deveria ser avaliada, por exemplo em desenho stepped-wedge entre regiões de saúde.</p>
@@ -484,7 +484,7 @@ footer .atr-cel{display:none}
     </div>
     <div class="card acao txt">
       <h3><span class="n">3</span>Indicador nacional de monitoramento</h3>
-      <p>Publicar mensalmente o indicador ao lado, por UF e município, e registrar <b>FEVE e BNP como campos estruturados</b> na LME/APAC e no resumo de alta — o valor já existe no papel, mas não vira dado. Registrar também o <b>motivo de não iniciar</b> (contraindicação, decisão médica, recusa, falta de acesso): hoje não existe registro de justificativa, e o sistema não sabe por quê.</p>
+      <p>Publicar mensalmente o indicador ao lado, por UF e município, e registrar <b>FEVE e BNP como campos estruturados</b> na LME/APAC e no resumo de alta — o valor já existe no papel, mas não vira dado. Registrar também o <b>motivo de não iniciar</b> (contraindicação, decisão médica, recusa, falta de acesso): hoje esse motivo não é registrado, e o sistema não sabe por quê.</p>
       <ul>
         <li>Referência internacional: ACC/AHA 2024 incluiu "uso de SGLT2i na ICFEr" e "GDMT em hospitalizados" como medidas de desempenho (Kittleson 2024; PMID 39116212).</li>
         <li>Cumprir indicadores de qualidade da ESC se associou a menor mortalidade: HR 0,81 (0,72–0,91) (Batra 2022; PMID 36303264).</li>
@@ -533,6 +533,43 @@ footer .atr-cel{display:none}
         </ul>
       </div>
       <p class="aviso azul">Suspeitas de reidentificação ou uso indevido: support@precisiondata.com.br (até 72 h). Dados apagados até 09/12/2027 (Termos 4.6).</p>
+    </div>
+  </div>
+</section>
+<!-- 11 CONCLUSÕES -->
+<section class="aba" id="aba11" role="tabpanel">
+  <div class="cab-aba"><div><h2>Conclusões: o que este estudo mostra</h2><p class="lead">Os principais achados em linguagem simples. Estudo descritivo: mostra o que o sistema registra, não causas.</p></div></div>
+  <div class="g2">
+    <div class="card txt" style="font-size:1rem">
+      <h3>Principais achados</h3>
+      <ol>
+        <li><b>Poucos chegam à terapia.</b> Depois da 1ª internação por insuficiência cardíaca, só cerca de 1 em cada 13 pacientes (7,8%) teve a terapia do protocolo do SUS (PCDT 2024) dispensada em até 3 meses. Entre quem já estava na base antes da internação (análise de sensibilidade), foram 3,4%.</li>
+        <li><b>A literatura indica mais.</b> Estudos brasileiros mostram que cerca de 1 em cada 3 pacientes internados com IC (32–59%) teria o perfil para essa terapia. A diferença sinaliza uma possível lacuna, cuja magnitude depende de dados individuais que a base não traz.</li>
+        <li><b>Os pacientes foram avaliados.</b> 74,6% fizeram ecocardiograma. O BNP, exigido pelo protocolo, aparece registrado em só 8,8%.</li>
+        <li><b>O motivo não é registrado.</b> Não há como saber se o paciente não recebeu por contraindicação, decisão médica, recusa ou falta de acesso.</li>
+        <li><b>Depende de onde se mora.</b> Com o mesmo protocolo nacional, a dispensação registrada vai de 0% a 26,5% entre estados (Ceará no topo). As diferenças podem refletir acesso, população e cobertura dos registros.</li>
+        <li><b>É um grupo de alto risco.</b> Na coorte 2022–24, quem ficou sem a terapia teve 45% de reinternação e 11% de óbito hospitalar em 12 meses. Não dá para atribuir isso à falta do remédio: os grupos são diferentes.</li>
+      </ol>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:.9rem">
+      <div class="card txt" style="font-size:1rem">
+        <h3>O que propomos</h3>
+        <ul>
+          <li>Um <b>indicador público</b>, mensal e por estado: % de altas por IC com a terapia em até 90 dias.</li>
+          <li>Iniciar <b>LME, ecocardiograma e BNP ainda na internação</b>.</li>
+          <li><b>Retorno em 7–14 dias</b> após a alta.</li>
+          <li><b>Registrar o motivo</b> de não iniciar a terapia.</li>
+        </ul>
+        <p class="aviso">Nosso estudo não mede o efeito dessas ações: são propostas com respaldo na literatura (aba 9).</p>
+      </div>
+      <div class="card txt" style="font-size:1rem">
+        <h3>Limites e próximos passos</h3>
+        <ul>
+          <li>Dispensação não é prescrição; a base não traz FEVE nem classe funcional.</li>
+          <li>A Nexus não representa todo o SUS (aba 10).</li>
+          <li><b>Próximo:</b> validar com FEVE e dados identificados (pelo SUS) e estudar o caso do Ceará.</li>
+        </ul>
+      </div>
     </div>
   </div>
 </section>
@@ -678,7 +715,7 @@ function hbars(plot, rows, o = {}) {
 /* ---------------- estado e navegação ---------------- */
 const ABAS = [
   [1, 'Visão geral'], [2, 'A jornada'], [3, 'Onde'], [4, 'Quando'], [5, 'Quem'],
-  [6, 'E depois da alta?'], [7, 'Robustez e métodos'], [8, 'Cenários'], [9, 'O que fazer'], [10, 'Limitações']
+  [6, 'E depois da alta?'], [7, 'Robustez e métodos'], [8, 'Cenários'], [9, 'O que fazer'], [10, 'Limitações'], [11, 'Conclusões']
 ];
 const S = {
   aba: 1,
@@ -755,49 +792,51 @@ function r1() {
   const fl = D.literatura.fever_min.valor, fh = D.literatura.fever_max.valor;
   const altas = D.fluxo_pcdt.find(f => f.etapa.startsWith('COORTE PCDT'));
   $('#tiles1').innerHTML = `
-   <div class="tile hero"><p class="lab"><span class="mark" style="background:var(--s2)"></span>Receberam a terapia do PCDT pelo SUS em até 3 meses após a alta</p>
-     <p class="val">${pf(rb.any.p)} a ${pf(tot.any.p)}</p>
-     <p class="det">Cerca de ${umEm(tot.any.p)} (${pf(tot.any.p)}; IC 95% ${icx(tot.any)}) na coorte; ~${umEm(rb.any.p)} (${pf(rb.any.p)}; ${icx(rb.any)}) no subgrupo robusto ao viés de seleção. Dapagliflozina (CID I50) ou sacubitril-valsartana, via CEAF.</p></div>
+   <div class="tile hero"><p class="lab"><span class="mark" style="background:var(--s2)"></span>Dispensação registrada da terapia do PCDT em até 3 meses após a alta</p>
+     <p class="val">${pf(tot.any.p)} <span style="font-size:.38em;font-weight:600">coorte toda (n = ${nf(tot.n)})</span></p>
+     <p class="val" style="font-size:1.7rem">${pf(rb.any.p)} <span style="font-size:.5em;font-weight:600">análise de sensibilidade (n = ${nf(rb.n)})</span></p>
+     <p class="det">Cerca de ${umEm(tot.any.p)} (IC 95% ${icx(tot.any)}) na coorte toda; ~${umEm(rb.any.p)} (IC 95% ${icx(rb.any)}) entre quem já estava na base antes da internação, subgrupo menos suscetível ao viés de seleção. São populações diferentes: dois indicadores, não uma faixa. Dapagliflozina (CID I50) ou sacubitril-valsartana, via CEAF.</p></div>
    <div class="tile"><p class="lab"><span class="mark" style="background:var(--s1)"></span>Fizeram ecocardiograma</p><p class="val">${pf(ec.eco.p)}</p>
      <p class="det">IC 95% ${icx(ec.eco)}; em qualquer janela (12 meses antes, internação ou até 3 meses depois). ${pf(ei.eco.p)} durante a própria internação.</p></div>
-   <div class="tile"><p class="lab"><span class="mark" style="background:repeating-linear-gradient(45deg,#f2f4f7 0 3px,#8a93a1 3px 5px)"></span>Esperado com perfil para a terapia (literatura)</p><p class="val">${df(fl, 0)}% a ${df(Math.round(fh), 0)}%</p>
+   <div class="tile"><p class="lab"><span class="mark" style="background:repeating-linear-gradient(45deg,#f2f4f7 0 3px,#8a93a1 3px 5px)"></span>Referência: perfil para a terapia (literatura)</p><p class="val">${df(fl, 0)}% a ${df(Math.round(fh), 0)}%</p>
      <p class="det">Cerca de 1 em cada 3. FEVE reduzida entre internados por IC no Brasil: ${df(fl, 0)}% (Petersen 2021, PMID 33566960) a ${df(fh)}% (BREATHE 2015, PMID 26131698).</p></div>
    <div class="tile"><p class="lab">Coorte analisada (era PCDT)</p><p class="val">${nf(tot.n)}</p>
      <p class="det">altas por IC sem uso prévio da terapia, 10/2024–09/2025 (de ${nf(altas.n)} altas). Coorte complementar 2022–24: ${nf(casc('original', 'todos', 3).n_base)}.</p></div>`;
   // gráfico esperado × observado
   const card = $('#c-espobs'), plot = $('.plot', card), F = FS(), W = Math.max(320, plot.clientWidth);
-  $('#leg-espobs').innerHTML = `<span><i style="background:var(--s1)"></i>observado: etapa de cuidado</span><span><i style="background:var(--s2)"></i>observado: terapia (gargalo)</span><span><i class="hatch" style="background:repeating-linear-gradient(45deg,#f2f4f7 0 3px,#8a93a1 3px 5px)"></i>esperado (literatura)</span>`;
+  $('#leg-espobs').innerHTML = `<span><i style="background:var(--s1)"></i>registrado: etapa de cuidado</span><span><i style="background:var(--s2)"></i>registrado: dispensação (gargalo)</span><span><i class="hatch" style="background:repeating-linear-gradient(45deg,#f2f4f7 0 3px,#8a93a1 3px 5px)"></i>referência (literatura)</span>`;
   const estreito = W < 520;
   const rows = [
     { lab: estreito ? 'Ecocardiograma' : 'Fizeram ecocardiograma', sub: 'qualquer janela', tipo: 'obs', c: ec.eco, cor: C.s1 },
     { lab: estreito ? 'Perfil p/ terapia' : 'Têm perfil para a terapia', sub: estreito ? 'literatura' : 'FEVE reduzida — literatura', tipo: 'lit', lo: fl, hi: fh },
-    { lab: estreito ? 'Terapia em 3 m' : 'Receberam a terapia em 3 meses', sub: estreito ? 'robusto → coorte' : 'faixa robusto → coorte', tipo: 'faixa', a: rb.any, b: tot.any, cor: C.s2 }
+    { lab: estreito ? 'Terapia em 3 m' : 'Dispensação em 3 meses', sub: 'coorte toda', tipo: 'obs', c: tot.any, den: tot.n, fonte: 'pedido 15', cor: C.s2 },
+    { lab: estreito ? 'Terapia em 3 m' : 'Dispensação em 3 meses', sub: estreito ? 'sensibilidade' : 'análise de sensibilidade', tipo: 'obs', c: rb.any, den: rb.n, fonte: 'pedido 15', cor: C.s2 }
   ];
   const labW = estreito ? W * .36 : Math.min(W * .36, F * 14), pw = W - labW - F * 2.2, rowH = F * 3.6, top = 6, H = top + rows.length * rowH + F * 1.8;
   const x = v => labW + v / 100 * pw;
-  let s = `<svg width="${W}" height="${H}" role="img" aria-label="Esperado versus observado">${DEFS}`;
+  let s = `<svg width="${W}" height="${H}" role="img" aria-label="Referência da literatura versus acesso registrado">${DEFS}`;
   for (const t of [0, 25, 50, 75, 100]) s += `<line class="gl" x1="${x(t)}" x2="${x(t)}" y1="${top}" y2="${top + rows.length * rowH}"/><text class="ax" x="${x(t)}" y="${top + rows.length * rowH + F * 1.2}" text-anchor="middle">${t}%</text>`;
   rows.forEach((r, i) => {
     const y = top + i * rowH, bt = 22, yb = y + rowH / 2 - bt / 2;
     s += `<text class="lbb" x="${labW - 10}" y="${y + rowH / 2 - F * .1}" text-anchor="end">${r.lab}</text><text class="sm" x="${labW - 10}" y="${y + rowH / 2 + F * .9}" text-anchor="end">${r.sub}</text>`;
     if (r.tipo === 'obs') {
-      const tp = `<div class="tl">${r.lab}</div>${cfull(r.c)}<br>n = ${nf(r.c.n)} de ${nf(tot.n)}<br>Fonte: Nexus, investigação 002, pedido 14`;
+      const tp = `<div class="tl">${r.lab}</div>${cfull(r.c)}<br>n = ${nf(r.c.n)} de ${nf(r.den || tot.n)}<br>Fonte: Nexus, investigação 002, ${r.fonte || 'pedido 14'}`;
       s += `<g tabindex="0" data-tip="${esc(tp)}"><path d="${barH(labW, yb, x(r.c.p) - labW, bt)}" fill="${r.cor}"/><line x1="${x(r.c.lo)}" x2="${x(r.c.hi)}" y1="${yb + bt / 2}" y2="${yb + bt / 2}" stroke="#fff" stroke-width="1.5"/><text class="vl" x="${x(r.c.p) + 8}" y="${yb + bt / 2 + F * .3}">${pf(r.c.p)}</text></g>`;
     } else if (r.tipo === 'lit') {
-      const tp = `<div class="tl">Esperado (literatura)</div>FEVE reduzida entre internados por IC no Brasil: ${df(r.lo, 0)}% (Petersen 2021) a ${df(r.hi)}% (BREATHE 2015).<br>Não é dado da Nexus.`;
+      const tp = `<div class="tl">Referência (literatura)</div>FEVE reduzida entre internados por IC no Brasil: ${df(r.lo, 0)}% (Petersen 2021) a ${df(r.hi)}% (BREATHE 2015).<br>Não é dado da Nexus.`;
       s += `<g tabindex="0" data-tip="${esc(tp)}"><rect x="${x(r.lo)}" y="${yb}" width="${x(r.hi) - x(r.lo)}" height="${bt}" rx="4" fill="url(#hatchO)" stroke="#8a93a1" stroke-width="1"/><text class="vl" x="${x(r.hi) + 8}" y="${yb + bt / 2 + F * .3}">${df(r.lo, 0)}–${df(Math.round(r.hi), 0)}%</text></g>`;
     } else {
-      const tp = `<div class="tl">Receberam a terapia do PCDT em 3 meses</div>Coorte: ${cfull(r.b)} (n = ${nf(tot.n)})<br>Subgrupo robusto ao viés: ${cfull(r.a)} (n = ${nf(rb.n)})<br>Fonte: Nexus, investigação 002, pedido 15`;
+      const tp = `<div class="tl">Receberam a terapia do PCDT em 3 meses</div>Coorte: ${cfull(r.b)} (n = ${nf(tot.n)})<br>Subgrupo menos suscetível ao viés: ${cfull(r.a)} (n = ${nf(rb.n)})<br>Fonte: Nexus, investigação 002, pedido 15`;
       s += `<g tabindex="0" data-tip="${esc(tp)}"><path d="${barH(labW, yb, x(r.b.p) - labW, bt)}" fill="${r.cor}"/><line x1="${x(r.a.p)}" x2="${x(r.a.p)}" y1="${yb - 3}" y2="${yb + bt + 3}" stroke="${C.navy}" stroke-width="2"/><text class="vl" x="${x(r.b.p) + 8}" y="${yb + bt / 2 + F * .3}">${pf(r.a.p)} a ${pf(r.b.p)}</text></g>`;
     }
   });
   // anotação da lacuna
   const y3 = top + 2 * rowH + rowH / 2, y2 = top + 1 * rowH + rowH / 2;
-  s += `<line x1="${x(fl)}" x2="${x(fl)}" y1="${y2 + 12}" y2="${y3 - 12}" stroke="${C.navy}" stroke-width="1"/><text class="sm" x="${x(fl) + 6}" y="${(y2 + y3) / 2 + 4}" font-weight="700" style="fill:#0A1240">${estreito ? 'lacuna' : `lacuna: ${df(fl, 0)}–${df(Math.round(fh), 0)}% esperado × ${pf(tot.any.p)} observado`}</text>`;
+  s += `<line x1="${x(fl)}" x2="${x(fl)}" y1="${y2 + 12}" y2="${y3 - 12}" stroke="${C.navy}" stroke-width="1"/><text class="sm" x="${x(fl) + 6}" y="${(y2 + y3) / 2 + 4}" font-weight="700" style="fill:#0A1240">${estreito ? 'lacuna' : `lacuna: ${df(fl, 0)}–${df(Math.round(fh), 0)}% na literatura × ${pf(tot.any.p)} registrado`}</text>`;
   plot.innerHTML = s + '</svg>';
   tabela(card, ['Linha', 'Valor', 'IC 95% / faixa', 'Fonte'], [
     ['Fizeram ecocardiograma (qualquer janela)', pf(ec.eco.p), icx(ec.eco), 'Nexus, 002 pedido 14 (n = ' + nf(ec.n_base) + ')'],
-    ['Esperado com FEVE reduzida', df(fl, 0) + '% a ' + df(fh) + '%', '—', 'Petersen 2021 (PMID 33566960); BREATHE 2015 (PMID 26131698)'],
+    ['Referência: FEVE reduzida', df(fl, 0) + '% a ' + df(fh) + '%', '—', 'Petersen 2021 (PMID 33566960); BREATHE 2015 (PMID 26131698)'],
     ['Terapia do PCDT em 3 meses — coorte', pf(tot.any.p), icx(tot.any), 'Nexus, 002 pedido 15 (n = ' + nf(tot.n) + ')'],
     ['Terapia do PCDT em 3 meses — subgrupo robusto', pf(rb.any.p), icx(rb.any), 'Nexus, 002 pedido 15 (n = ' + nf(rb.n) + ')']
   ]);
@@ -930,7 +969,7 @@ function r3() {
     tabela(cr, ['Região', 'n', '%', 'IC 95%'], rr.map(r => [r.regiao, nf(r.n), r.c.supr ? 'suprimido (<10)' : pf(r.c.p), icx(r.c)]));
   } else { $('#cs-regiao').textContent = ''; $('.plot', cr).innerHTML = '<p class="nota">Recorte por região não disponível para esta base (pedido 8). Escolha outra base no filtro.</p>'; $('.tab', cr).innerHTML = ''; }
   const best = ord[0];
-  $('#aviso-onde').innerHTML = best ? `<b>Melhor UF observada:</b> ${UFN[best.uf]}, ${cfull(best.c)} (n = ${nf(best.n)}).${best.uf === 'CE' ? ' <b>Não há explicação publicada</b> para o desempenho do Ceará; investigá-lo como caso positivo é um próximo passo (entrevista com a SESA).' : ''} Diferenças entre UFs podem refletir a composição da Nexus em cada estado.` : '';
+  $('#aviso-onde').innerHTML = best ? `<b>UF com maior proporção de dispensação registrada:</b> ${UFN[best.uf]}, ${cfull(best.c)} (n = ${nf(best.n)}).${best.uf === 'CE' ? ' <b>Não há explicação publicada</b> para o desempenho do Ceará; investigá-lo como caso positivo é um próximo passo (entrevista com a SESA).' : ''} Diferenças entre UFs podem refletir acesso, composição da população e cobertura dos registros em cada estado.` : '';
 }
 
 /* ================= 4. QUANDO ================= */
@@ -1091,7 +1130,7 @@ function rPos() {
   tabela(rc, ['Base', 'RR composto', 'IC 95%', 'Iniciou', 'Não recebeu'], fr.map(r => [BASE6[r.k], df(r.rr, 2), df(r.lo, 2) + '–' + df(r.hi, 2), `${cfull(r.b.composto)} (n = ${nf(r.b.n)})`, `${cfull(r.c.composto)} (n = ${nf(r.c.n)})`]));
   const t0 = fr[0], t1 = fr[1];
   motivos(b6);
-  $('#rr-txt').innerHTML = `<p><b>Em linguagem simples:</b> na coorte toda, quem iniciou a terapia teve menos eventos (composto ${pf(t0.b.composto.p)} × ${pf(t0.c.composto.p)}; RR ${df(t0.rr, 2)}, IC 95% ${df(t0.lo, 2)}–${df(t0.hi, 2)}). Mas parte dessa diferença vem do <b>critério de entrada da Nexus</b>: a própria dispensação garante a entrada na base, e o não tratado que entra tende a ter mais registros — inclusive reinternações. No grupo corrigido (só quem já cumpria o critério antes da internação), a diferença <b>desaparece</b>: ${pf(t1.b.composto.p)} × ${pf(t1.c.composto.p)}; RR ${df(t1.rr, 2)} (IC 95% ${df(t1.lo, 2)}–${df(t1.hi, 2)}).</p><p>O que se mantém nas duas bases: <b>o risco de quem não recebeu é alto</b> (composto de ${pf(t1.c.composto.p)} a ${pf(t0.c.composto.p)} em 12 meses).</p>`;
+  $('#rr-txt').innerHTML = `<p><b>Em linguagem simples:</b> na coorte toda, quem iniciou a terapia teve menos eventos (composto ${pf(t0.b.composto.p)} × ${pf(t0.c.composto.p)}; RR ${df(t0.rr, 2)}, IC 95% ${df(t0.lo, 2)}–${df(t0.hi, 2)}). Mas parte dessa diferença vem do <b>critério de entrada da Nexus</b>: a própria dispensação garante a entrada na base, e o não tratado que entra tende a ter mais registros — inclusive reinternações. Na análise de sensibilidade (só quem já cumpria o critério antes da internação), a associação <b>perde significância estatística</b>: ${pf(t1.b.composto.p)} × ${pf(t1.c.composto.p)}; RR ${df(t1.rr, 2)} (IC 95% ${df(t1.lo, 2)}–${df(t1.hi, 2)}).</p><p>O que se mantém nas duas bases: <b>o risco de quem não recebeu é alto</b> (composto de ${pf(t1.c.composto.p)} a ${pf(t0.c.composto.p)} em 12 meses).</p>`;
 }
 
 /* motivos (pedido 16): categoria do CID principal; hues fixos por categoria, na ordem da paleta validada */
@@ -1138,7 +1177,7 @@ function r6() {
   // forest HR
   const hc = $('#c-hr'), plot = $('.plot', hc), F = FS(), W = Math.max(280, plot.clientWidth);
   const aj = D.cox.filter(r => r.modelo === 'ajustado');
-  const nome = a => a.startsWith('principal') ? 'Coorte toda (janela 3 m)' : a.includes('6m') ? 'Janela de 6 meses' : 'Subgrupo robusto ao viés';
+  const nome = a => a.startsWith('principal') ? 'Coorte toda (janela 3 m)' : a.includes('6m') ? 'Janela de 6 meses' : 'Subgrupo menos suscetível ao viés';
   const labW = Math.min(W * .42, F * 11), valW = F * 7.4, pw = W - labW - valW, rowH = F * 2.4, top = F * 1.4, H = top + aj.length * rowH + F * 2.6;
   const lo = 0.5, hi = 1.5, x = v => labW + (Math.log(v) - Math.log(lo)) / (Math.log(hi) - Math.log(lo)) * pw;
   let s = `<svg width="${W}" height="${H}" role="img" aria-label="Razões de risco">`;
@@ -1155,7 +1194,7 @@ function r6() {
   plot.innerHTML = s + '</svg>';
   tabela(hc, ['Análise', 'Modelo', 'n', 'Eventos', 'HR', 'IC 95%', 'p'], D.cox.map(r => [r.analise, r.modelo, nf(r.n), nf(r.eventos), df(r.hr, 3), df(r.lo, 3) + '–' + df(r.hi, 3), r.p]));
   const p0 = aj.find(r => r.analise.startsWith('principal')), pr = aj.find(r => r.analise.includes('critério'));
-  $('#hr-txt').innerHTML = `<p><b>Em linguagem simples:</b> à primeira vista, quem recebeu o remédio teve cerca de ${df((1 - p0.hr) * 100, 0)}% menos reinternação/óbito (HR ${df(p0.hr, 2)}). Mas, olhando só quem já estava na base antes da internação, a diferença <b>quase some</b>: HR ${df(pr.hr, 2)} (IC 95% ${df(pr.lo, 2)}–${df(pr.hi, 2)}), que inclui o 1. <b>Resultado inconclusivo</b> — virou achado de método. A eficácia do remédio vem dos ensaios clínicos, não desta base.</p>`;
+  $('#hr-txt').innerHTML = `<p><b>Em linguagem simples:</b> à primeira vista, quem recebeu o remédio teve cerca de ${df((1 - p0.hr) * 100, 0)}% menos reinternação/óbito (HR ${df(p0.hr, 2)}). Mas, olhando só quem já estava na base antes da internação, a associação <b>se atenua</b>: HR ${df(pr.hr, 2)} (IC 95% ${df(pr.lo, 2)}–${df(pr.hi, 2)}), que inclui o 1. Isso indica <b>sensibilidade dos resultados ao mecanismo de seleção da coorte</b>; não é uma correção do viés, porque a restrição também muda o perfil da população. A eficácia do remédio vem dos ensaios clínicos, não desta base.</p>`;
   // modelo 003
   const mc = $('#c-modelo'), lg = D.modelo.metricas.find(m => m.modelo.startsWith('Logística')), lgb = D.modelo.metricas.find(m => m.modelo === 'LightGBM');
   const c20 = D.modelo.concentracao.find(c => c.top === 20);
@@ -1219,19 +1258,19 @@ function confundimento() {
 function r7() {
   const c = S.c;
   filtros($('#f7'), [
-    seg('Meta de cobertura', [['melhor_uf', 'Igualar a melhor UF (CE)'], ['50', '50% dos elegíveis estimados'], ['100', '100% dos elegíveis estimados']], c.alvo, v => c.alvo = v),
+    seg('Meta de cobertura', [['melhor_uf', 'Igualar a UF com maior proporção (CE)'], ['50', '50% dos elegíveis estimados'], ['100', '100% dos elegíveis estimados']], c.alvo, v => c.alvo = v),
     seg('Faixa de parâmetros', [['pessimista', 'Pessimista'], ['central', 'Central'], ['otimista', 'Otimista']], c.faixa, v => c.faixa = v)
   ]);
   const r = D.cenarios.find(z => z.alvo === c.alvo && z.faixa === c.faixa);
-  const T = (lab, val, det, mk) => `<div class="tile"><p class="lab">${mk ? `<span class="mark" style="background:${mk}"></span>` : ''}${lab}</p><p class="val" style="font-size:1.75rem">${val}</p><p class="det">${det}</p></div>`;
-  $('#tiles7').innerHTML = T('Pacientes tratados a mais', nf(r.tratados), 'na coorte original ≤ 75, sem terapia em 3 meses') +
-    T('Reinternações por IC evitadas', '≈ ' + nf(r.reint), 'em 12 meses; só a 1ª reinternação') +
-    T('Óbitos hospitalares evitados', '≈ ' + nf(r.obitos), 'subestimado; não monetizado') +
-    T('Economia em internações', rsm(r.economia), 'valores de tabela SIH, 12 meses', C.s1) +
-    T('Custo adicional do fármaco', rsm(r.custo), 'vl_apres da APAC, 12 meses', C.s2) +
-    T('Saldo em 12 meses', rsm(r.saldo), `a economia cobre ${pf(r.economia / r.custo * 100)} do custo`);
+  const T = (lab, val, det, mk, tip) => `<div class="tile"${tip ? ` tabindex="0" style="cursor:help" data-tip="${esc('<div class="tl">Como é calculado</div>' + tip)}"` : ''}><p class="lab">${mk ? `<span class="mark" style="background:${mk}"></span>` : ''}${lab}</p><p class="val" style="font-size:1.75rem">${val}</p><p class="det">${det}</p></div>`;
+  $('#tiles7').innerHTML = T('Pacientes tratados a mais', nf(r.tratados), 'na coorte original ≤ 75, sem terapia em 3 meses · passe o mouse nos cartões para ver as fórmulas', null, 'P<sub>alvo</sub> = pacientes ≤ 75 anos sem terapia × fração com FEVE reduzida (literatura: 32%, 45% ou 59%).<br>Meta CE: N = mín(P<sub>alvo</sub>, (cobertura CE − cobertura observada) × N<sub>≤75</sub>); metas 50% e 100%: N = 0,5 ou 1,0 × P<sub>alvo</sub>.') +
+    T('Reinternações por IC evitadas', '≈ ' + nf(r.reint), 'em 12 meses; só a 1ª reinternação', null, 'Evitadas = N × (p<sub>0</sub> − p<sub>1</sub>), com p<sub>1</sub> = 1 − (1 − p<sub>0</sub>)<sup>HR</sup>.<br>p<sub>0</sub> = proporção observada com ≥ 1 reinternação por IC em 12 meses; HR de hospitalização do ensaio PARADIGM-HF (0,87 / 0,79 / 0,73), não da Nexus. Premissa: riscos proporcionais.') +
+    T('Óbitos hospitalares evitados', '≈ ' + nf(r.obitos), 'subestimado; não monetizado', null, 'Evitados = N × (q<sub>0</sub> − (1 − (1 − q<sub>0</sub>)<sup>HR morte</sup>)).<br>q<sub>0</sub> = óbito hospitalar observado em 12 meses; HR de morte do PARADIGM-HF. Óbitos fora do hospital não entram.') +
+    T('Economia em internações', rsm(r.economia), 'valores de tabela SIH, 12 meses', C.s1, 'Economia = reinternações evitadas × custo de uma AIH de reinternação por IC observado na coorte (valor de tabela SIH): mediana, média sem transplante/CDI ou média total, conforme a faixa.') +
+    T('Custo adicional do fármaco', rsm(r.custo), 'vl_apres da APAC, 12 meses', C.s2, 'Custo = N × custo anual observado de sacubitril-valsartana por paciente (vl_apres das APACs, 12 meses; p75 no pessimista, média nos demais). A dapagliflozina vem com valor 0 na origem e não entra.') +
+    T('Saldo em 12 meses', rsm(r.saldo), `a economia cobre ${pf(r.economia / r.custo * 100)} do custo`, null, 'Saldo = economia em internações − custo do fármaco. Horizonte de 12 meses, valores nominais. Cenário ilustrativo: não inclui o ganho de sobrevida.');
   const card = $('#c-cen'), plot = $('.plot', card), F = FS(), W = Math.max(320, plot.clientWidth);
-  const AL = { melhor_uf: 'Igualar a melhor UF (CE)', '50': '50% dos elegíveis', '100': '100% dos elegíveis' };
+  const AL = { melhor_uf: 'Igualar o CE (maior proporção)', '50': '50% dos elegíveis', '100': '100% dos elegíveis' };
   const sel = D.cenarios.filter(z => z.faixa === c.faixa);
   $('#cs-cen').textContent = `Faixa ${c.faixa}; as três metas de cobertura (a escolhida em destaque). Mesmo eixo em R$ milhões.`;
   const labW = Math.min(W * .3, F * 11), valW = F * 5.5, pw = W - labW - valW, rowH = F * 1.7, gH = rowH * 2 + F * .9, top = 4;
@@ -1262,7 +1301,7 @@ function r8() {
     <dt>Periodicidade</dt><dd>Mensal, por mês da alta (cada mês fecha 3 meses depois).</dd>
     <dt>Desagregação</dt><dd>UF, região de saúde e município de residência.</dd>
     <dt>Recortes</dt><dd>Sexo, faixa etária, raça/cor, diabetes, idade ≤ 75; etapas da cascata (cardiologista, eco, BNP).</dd>
-    <dt>Referência</dt><dd>Melhor UF observada: <b>${UFN[best.uf]}, ${cfull(best.m.any)}</b> na coorte Nexus (n = ${nf(best.n_base)}).</dd>
+    <dt>Referência</dt><dd>UF com maior proporção de dispensação registrada: <b>${UFN[best.uf]}, ${cfull(best.m.any)}</b> na coorte Nexus (n = ${nf(best.n_base)}).</dd>
     <dt>Valor no protótipo</dt><dd><b>${cfull(tot)}</b> (todas as UFs da coorte Nexus, altas 10/2024–09/2025).</dd>
     <dt>Ressalva</dt><dd>Indicador de <b>acesso</b> (dispensação), não de qualidade da prescrição: o denominador inclui não elegíveis enquanto FEVE, BNP e o motivo de não iniciar não forem registrados de forma estruturada. Análogo às medidas do ACC/AHA 2024 ("SGLT2i na ICFEr", "GDMT em hospitalizados"; PMID 39116212), que usam prescrição e FEVE conhecida.</dd>`;
   $('#a1-eco').textContent = pf(ex('(a)').eco.p);
@@ -1275,7 +1314,7 @@ function r8() {
 /* ================= 10. LIMITAÇÕES ================= */
 function r9() { $('#lista-csv').innerHTML = D.meta.fontes_csv.map(f => `<code>${f}</code>`).join(', '); }
 
-const R = { 1: r1, 2: r2, 3: r3, 4: r4, 5: r5, 6: rPos, 7: r6, 8: r7, 9: r8, 10: r9 };
+const R = { 1: r1, 2: r2, 3: r3, 4: r4, 5: r5, 6: rPos, 7: r6, 8: r7, 9: r8, 10: r9, 11: () => {} };
 function render() { tipHide(); R[S.aba](); }
 
 /* rodapé com atribuição (todas as abas) */
