@@ -1,0 +1,8 @@
+# Nunca versionar dados (Termos de Uso Nexus v1.0)
+dados/
+*.parquet
+*.csv
+links.txt
+urls.txt
+__pycache__/
+*.pyc
